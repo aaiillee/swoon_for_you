@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ceeaf7">
+  <title>sWOON for You | 2027 TAEWOON BIRTHDAY CAFE EVENT</title>
+  <style>
+    :root {
+      --bg: #ceeaf7;
+      --paper: #fffdfb;
+      --ink: #0a0b0d;
+      --muted: #3c4652;
+      --line: #4f81ab;
+      --accent: #1b48e9;
+      --accent-dark: #092380;
+      --soft: #ceeaf7;
+      --surface-tint: #ebf3f7;
+      --shadow: 0 10px 30px rgba(32, 42, 54, 0.055);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans KR", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* Header & Language Switcher */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(235, 243, 247, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      background: var(--soft);
+      border-radius: 999px;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--paper);
+      color: var(--accent-dark);
+      box-shadow: 0 2px 8px rgba(75, 48, 32, 0.06);
+      font-weight: 700;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 42px 24px 76px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 28px 42px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    h1 {
+      font-family: Georgia, "Noto Serif TC", "Noto Serif KR", serif;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      margin: 12px 0 10px;
+    }
+
+    .hero p {
+      max-width: 570px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .event-date {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .notice {
+      margin: 0 0 22px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-tint);
+      border-radius: 0 12px 12px 0;
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+    }
+
+    /* Content Sections */
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .number {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-family: Georgia, "Noto Serif TC", "Noto Serif KR", serif;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      margin: 2px 0 0;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin: 23px 0 8px;
+      color: var(--accent-dark);
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      margin: 9px 0 0;
+    }
+
+    li {
+      padding-left: 3px;
+      margin: 8px 0;
+    }
+
+    li::marker {
+      color: var(--accent);
+    }
+
+    /* Tables & Timelines */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 480px;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--surface-tint);
+      color: var(--accent-dark);
+      font-weight: 750;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:not(:first-child),
+    th:not(:first-child) {
+      text-align: center;
+    }
+
+    .small-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-top: 6px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: minmax(145px, 0.8fr) 1.2fr;
+      gap: 18px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-row:last-child {
+      border-bottom: 0;
+    }
+
+    .timeline-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .timeline-value {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer & Back-to-Top */
+    .social {
+      text-align: center;
+      padding: 25px 10px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .social a {
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 24px 38px;
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    #backTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 15;
+      border: 0;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      background: var(--accent-dark);
+      color: #ffffff;
+      box-shadow: 0 5px 18px rgba(48, 32, 31, 0.21);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: 0.2s;
+    }
+
+    #backTop.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #backTop span {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 620px) {
+      .header-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+      }
+
+      .lang-switch {
+        gap: 1px;
+      }
+
+      .lang-switch button {
+        padding: 7px 9px;
+        font-size: 0.76rem;
+      }
+
+      main {
+        padding: 22px 13px 58px;
+      }
+
+      .hero {
+        padding: 36px 19px 32px;
+        border-radius: 18px;
+      }
+
+      .section {
+        padding: 22px 18px;
+        margin: 13px 0;
+      }
+
+      .section-heading {
+        gap: 11px;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 11px 0;
+      }
+
+      .notice {
+        font-size: 0.84rem;
+        padding: 12px 14px;
+      }
+
+      #backTop {
+        right: 15px;
+        bottom: 15px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      main {
+        padding-top: 52px;
+      }
+
+      .section {
+        padding: 32px 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">sWOON for You</div>
+      <nav class="lang-switch" aria-label="Select language">
+        <button type="button" data-lang="zh" aria-pressed="true">繁中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">EVENT INFORMATION</div>
+      <h1 data-i18n="title">預約及抽獎活動須知</h1>
+      <p data-i18n="intro">為確保活動順利進行，請參加者於預約及到場前仔細閱讀以下安排及條款。</p>
+      <div class="event-date" data-i18n="date">2027年1月15 - 16日</div>
+    </section>
+
+    <div class="notice" data-i18n="authority">所有條款內容以英文版本為準。主辦方保留對活動條款及安排的最終解釋及決定權。</div>
+
+    <!-- Section 01: Reservation Period -->
+    <section class="section" id="reservation">
+      <div class="section-heading">
+        <div class="number">01</div>
+        <h2 data-i18n="s1">預約開放及預約結果通知時程</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-row">
+          <div class="timeline-label" data-i18n="open">開放預約</div>
+          <div class="timeline-value">2026.12.20 20:00 (KST)</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-label" data-i18n="deadline">截止預約</div>
+          <div class="timeline-value">2027.01.04 23:59 (KST)</div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-label" data-i18n="results">預約結果通知</div>
+          <div class="timeline-value" data-i18n="resultsValue">2027.01.05 18:00 (KST) 起陸續私訊通知</div>
+        </div>
+      </div>
+
+      <h3 data-i18n="method">預約方法</h3>
+      <ul>
+        <li data-i18n="method1">透過 Google Form 提交（提供英／韓雙語介面）。</li>
+        <li data-i18n="method2">表單連結將於開放預約時間準時公佈於 X (Twitter) 及 Instagram (@swoon_for_you)。</li>
+        <li data-i18n="method3">所有預約成功粉絲將獲贈預約禮（僅限 1 月 15 日當日領取，每人限領一份）。</li>
+      </ul>
+
+      <h3 data-i18n="reminders">注意事項</h3>
+      <ul>
+        <li data-i18n="reminder1">請務必提前開啟 X / Instagram 之陌生訊息接收功能，並確保填寫的帳號 ID 完全正確。</li>
+        <li data-i18n="reminder2">若因帳號設定或 ID 錯誤導致無法私訊，將視同自動放棄資格，不作另行通知。</li>
+      </ul>
+    </section>
+
+    <!-- Section 02: Sessions & Quotas -->
+    <section class="section" id="sessions">
+      <div class="section-heading">
+        <div class="number">02</div>
+        <h2 data-i18n="s2">1 月 15 日活動場次及名額</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="time">時段</th>
+              <th data-i18n="advance">事前預約名額</th>
+              <th data-i18n="walkin">現場 Walk-in 名額</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12:00–13:45</td>
+              <td>6</td>
+              <td>5</td>
+            </tr>
+            <tr>
+              <td>14:00–15:45</td>
+              <td>6</td>
+              <td>5</td>
+            </tr>
+            <tr>
+              <td>16:00–17:45</td>
+              <td>6</td>
+              <td>5</td>
+            </tr>
+            <tr>
+              <td>18:00–19:00</td>
+              <td>—</td>
+              <td>11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-note" data-i18n="cleaning">註：13:45–14:00、15:45–16:00、17:45–18:00 為清場整理時間。</p>
+    </section>
+
+    <!-- Section 03: Advance Reservation Guidelines -->
+    <section class="section" id="advance">
+      <div class="section-heading">
+        <div class="number">03</div>
+        <h2 data-i18n="s3">事前預約須知</h2>
+      </div>
+      <ul>
+        <li data-i18n="a1">以首次有效提交時間先到先得制；僅限個人報名，恕不接受多人同時申請。</li>
+        <li data-i18n="a2">每個社群帳號僅限預約一場。若重複提交，將以首份有效表單為準，後續重複提交視同無效；送出前請務必確認資料無誤。</li>
+        <li data-i18n="a3">填寫表單時請依序選擇希望預約時段（第一至第三順位），主辦方將依提交順序自動遞補分配。</li>
+        <li data-i18n="a4">請僅填寫確定能出席的時段，若無其他可配合時段請選擇「不候補」。</li>
+        <li data-i18n="a5">報到時須現場開啟 X / Instagram 帳號主頁及預約成功確認訊息供工作人員核對（恕不接受截圖）。</li>
+        <li>
+          <span data-i18n="a6">預約座位將保留 10 分鐘。如逾時仍未到場，預約資格將自動取消，座位亦會釋出予現場候補粉絲。</span><span data-i18n="a6example">（例：12:00 場次的預約座位將保留至 12:10。）</span>
+        </li>
+        <li data-i18n="a7">若成功預約後無法出席，請最遲於活動開始前 10 分鐘透過 X / Instagram 私訊通知主辦方取消預約。</li>
+      </ul>
+    </section>
+
+    <!-- Section 04: Walk-ins & Waiting List -->
+    <section class="section" id="walkin">
+      <div class="section-heading">
+        <div class="number">04</div>
+        <h2 data-i18n="s4">現場 Walk-in 與候補</h2>
+      </div>
+      <ul>
+        <li data-i18n="w1">各場次開始前 5 分鐘將於咖啡廳外依排隊順序派發該場 Walk-in 入場券。</li>
+        <li data-i18n="w2">每人限領一張，不可代排或佔位，憑券依序入座。</li>
+        <li data-i18n="w3">該時段入場券派發完畢後，將不再開放入場。</li>
+        <li data-i18n="w4">現場另設「候補登記表」。若該場次預約者逾時 10 分鐘未報到，工作人員將依登記順序聯絡候補粉絲遞補入座。</li>
+      </ul>
+    </section>
+
+    <!-- Section 05: Lucky Draw -->
+    <section class="section" id="lucky-draw">
+      <div class="section-heading">
+        <div class="number">05</div>
+        <h2 data-i18n="s5">抽獎活動相關事宜</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="drawTime">時段</th>
+              <th data-i18n="prize">抽獎內容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12:00</td>
+              <td data-i18n="prize1">高泰澐親簽明信片（1 名）</td>
+            </tr>
+            <tr>
+              <td>14:00</td>
+              <td data-i18n="prize2">未公開拍立得（1 名）</td>
+            </tr>
+            <tr>
+              <td>16:00</td>
+              <td data-i18n="prize3">高泰澐親簽明信片（1 名）</td>
+            </tr>
+            <tr>
+              <td>18:00</td>
+              <td data-i18n="prize4">不設抽獎活動</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 data-i18n="drawRules">抽獎規則</h3>
+      <ul>
+        <li data-i18n="d1">將於每場活動結束前 30 分鐘，於現場進行抽選。</li>
+        <li data-i18n="d2">中獎者須本人在場並出示入場券正本方可領獎。</li>
+        <li data-i18n="d3">若現場宣讀號碼三次仍未回應，或票券遺失，將視同放棄並重新抽獎。</li>
+      </ul>
+    </section>
+
+    <!-- Section 06: Other Important Notices -->
+    <section class="section" id="notices">
+      <div class="section-heading">
+        <div class="number">06</div>
+        <h2 data-i18n="s6">其他注意事項</h2>
+      </div>
+      <ul>
+        <li data-i18n="n1">1 月 15 日當天僅限憑券入座內用，不提供外帶服務。</li>
+        <li data-i18n="n2">為確保活動流程順暢，請於場次結束後配合工作人員指示有序離場。</li>
+        <li data-i18n="n3">嚴禁使用多個分身帳號重複申請預約。一經發現將取消所有預約與抽獎資格並謝絕入場。</li>
+        <li data-i18n="n4">最新公告請密切留意 X (Twitter) @swoon_for_you。</a></li>
+        <li data-i18n="n5">所有條款內容以英文版本為準，主辦方保留對活動條款及安排的最終解釋及決定權。</li>
+      </ul>
+    </section>
+
+    <div class="social">
+      <span data-i18n="follow">最新消息及公告：</span>
+      <a href="https://x.com/swoon_for_you" target="_blank" rel="noopener">X (Twitter) @swoon_for_you</a>
+    </div>
+  </main>
+
+  <footer>sWOON for You | 2027 TAEWOON BIRTHDAY CAFE EVENT</footer>
+
+  <button id="backTop" type="button" aria-label="Back to top" title="Back to top">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <script>
+    (() => {
+      const translations = {
+        zh: {
+          pageTitle: "sWOON for You｜預約及抽獎須知",
+          backTop: "返回頁首",
+          eyebrow: "EVENT INFORMATION",
+          title: "預約及抽獎活動須知",
+          intro: "為確保活動順利進行，請參加者於預約及到場前仔細閱讀以下安排及條款。",
+          date: "2027年1月15 - 16日",
+          authority: "所有條款內容以英文版本為準。主辦方保留對活動條款及安排的最終解釋及決定權。",
+          s1: "預約開放及預約結果通知時程",
+          open: "開放預約",
+          deadline: "截止預約",
+          results: "預約結果通知",
+          resultsValue: "2027.01.05 18:00 (KST) 起陸續私訊通知",
+          method: "預約方法",
+          method1: "透過 Google Form 提交（提供英／韓雙語介面）。",
+          method2: "表單連結將於開放預約時間準時公佈於 X (Twitter) 及 Instagram (@swoon_for_you)。",
+          method3: "所有預約成功粉絲將獲贈預約禮（僅限 1 月 15 日當日領取，每人限領一份）。",
+          reminders: "注意事項",
+          reminder1: "請務必提前開啟 X / Instagram 之陌生訊息接收功能，並確保填寫的帳號 ID 完全正確。",
+          reminder2: "若因帳號設定或 ID 錯誤導致無法私訊，將視同自動放棄資格，不作另行通知。",
+          s2: "1 月 15 日活動場次及名額",
+          time: "時段",
+          advance: "事前預約名額",
+          walkin: "現場 Walk-in 名額",
+          cleaning: "註：13:45–14:00、15:45–16:00、17:45–18:00 為清場整理時間。",
+          s3: "事前預約須知",
+          a1: "以首次有效提交時間先到先得制；僅限個人報名，恕不接受多人同時申請。",
+          a2: "每個社群帳號<strong>僅限預約一場</strong>。若重複提交，將以首份有效表單為準，後續重複提交視同無效；送出前請務必確認資料無誤。",
+          a3: "填寫表單時請依序選擇希望時段（第一至第三順位），主辦方將依提交順序自動遞補分配。",
+          a4: "請僅填寫確定能出席的時段，若無其他可配合時段請選擇「不候補」。",
+          a5: "報到時須現場開啟 X / Instagram 帳號主頁及預約成功確認訊息供工作人員核對（恕不接受截圖）。",
+          a6: "預約座位將<strong>保留 10 分鐘</strong>。如逾時仍未到場，預約資格將自動取消，座位亦會釋出予現場候補粉絲。",
+          a6example: "（例：12:00 場次的預約座位將保留至 12:10。）",
+          a7: "若成功預約後無法出席，請最遲於活動開始前 10 分鐘透過 X / Instagram 私訊通知主辦方取消預約。",
+          s4: "現場 Walk-in 與候補",
+          w1: "各場次<strong>開始前 5 分鐘</strong>將於咖啡廳外依排隊順序派發該場 Walk-in 入場券。",
+          w2: "每人<strong>限領一張</strong>，不可代排或佔位，憑券依序入座。",
+          w3: "該時段入場券派發完畢後，將不再開放入場。",
+          w4: "現場另設「候補登記表」。若該場次預約者逾時 10 分鐘未報到，工作人員將依登記順序聯絡候補粉絲遞補入座。",
+          s5: "抽獎活動相關事宜",
+          drawTime: "時段",
+          prize: "抽獎內容",
+          prize1: "高泰澐親簽明信片（1 名）",
+          prize2: "未公開拍立得（1 名）",
+          prize3: "高泰澐親簽明信片（1 名）",
+          prize4: "不設抽獎活動",
+          drawRules: "抽獎規則",
+          d1: "將於每場活動結束前 30 分鐘，於現場進行抽選。",
+          d2: "中獎者須本人在場並出示入場券正本方可領獎。",
+          d3: "若現場宣讀號碼三次仍未回應，或票券遺失，將視同放棄並重新抽獎。",
+          s6: "其他注意事項",
+          n1: "1 月 15 日當天僅限憑券入座內用，不提供外帶服務。",
+          n2: "為確保活動流程順暢，請於場次結束後配合工作人員指示有序離場。",
+          n3: "嚴禁使用多個分身帳號重複申請預約。一經發現將取消所有預約與抽獎資格並謝絕入場。",
+          n4: "最新公告請密切留意 X (Twitter) @swoon_for_you。",
+          n5: "所有條款內容以英文版本為準，主辦方保留對活動條款及安排的最終解釋及決定權。",
+          follow: "最新消息及公告："
+        },
+        en: {
+          pageTitle: "sWOON for You | Reservation & Lucky Draw",
+          backTop: "Back to top",
+          eyebrow: "EVENT INFORMATION",
+          title: "Reservation & Lucky Draw Guidelines",
+          intro: "To ensure a smooth event, please read the following arrangements and terms carefully before making a reservation and attending.",
+          date: "15 - 16 January 2027",
+          authority: "The organiser reserves the right of final interpretation and decision on all event terms and arrangements.",
+          s1: "Reservation Period & Notification Schedule",
+          open: "Reservations open",
+          deadline: "Reservation deadline",
+          results: "Reservation results",
+          resultsValue: "Direct messages will be sent progressively from 18:00, 5 January 2027 (KST).",
+          method: "How to reserve",
+          method1: "Submit your reservation via Google Forms (available in English and Korean).",
+          method2: "The reservation form link will be announced at the scheduled opening time on X (Twitter) and Instagram (@swoon_for_you).",
+          method3: "Each participant with a confirmed reservation is entitled to one gift, available for collection on 15 January only.",
+          reminders: "Important reminders",
+          reminder1: "Please enable message requests from non-followers on X (Twitter) or Instagram in advance and ensure your account ID is entered correctly.",
+          reminder2: "If the organiser cannot contact you via direct message due to your account settings or an incorrect ID, your reservation will be forfeited without further notice.",
+          s2: "Event Sessions & Quotas — 15 January",
+          time: "Session",
+          advance: "Advance reservation quota",
+          walkin: "Walk-in quota",
+          cleaning: "Note: 13:45–14:00, 15:45–16:00 and 17:45–18:00 are designated for venue clearing and preparation.",
+          s3: "Advance Reservation Guidelines",
+          a1: "Reservations are allocated on a first-come, first-served basis, based on the time of the first valid submission. Only individual reservations are accepted; group reservations are not permitted.",
+          a2: "Each social media account may reserve <strong>one session only</strong>. If multiple forms are submitted, only the first valid submission will be accepted. All subsequent submissions will be invalid. Please check your details carefully before submitting.",
+          a3: "Please rank your preferred sessions (first to third choice) on the form. The organiser will automatically allocate places and fill vacancies in submission order.",
+          a4: "Please select only sessions you can attend. If you are unavailable for alternative sessions, select “Do not place me on the waiting list”.",
+          a5: "At check-in, please display your X (Twitter) or Instagram profile and reservation confirmation message on your device for staff verification. Screenshots will not be accepted.",
+          a6: "Reserved seats will be held for <strong>10 minutes after the session starts</strong>. If you do not arrive within this period, your reservation will be cancelled and your seat offered to walk-in participants on the waiting list.",
+          a6example: " For example, a seat reserved for the 12:00 session will be held until 12:10.",
+          a7: "If you can no longer attend, please cancel your reservation by sending the organiser a direct message on X (Twitter) or Instagram at least 10 minutes before your session starts.",
+          s4: "Walk-ins & Waiting List",
+          w1: "Walk-in tickets for each session will be distributed outside the café on a first-come, first-served basis, <strong>starting 5 minutes before the session begins</strong>.",
+          w2: "Each person may collect <strong>one ticket only</strong>. Queueing or reserving places for others is not permitted. Please take your seat according to your ticket number.",
+          w3: "Walk-in admission will close once all tickets for the session have been distributed.",
+          w4: "A waiting-list registration sheet will also be available at the venue. If a participant with a reservation fails to check in within 10 minutes after the session starts, staff will contact waiting-list participants in registration order to fill the vacant seat.",
+          s5: "Lucky Draw",
+          drawTime: "Session",
+          prize: "Lucky draw prize",
+          prize1: "One (1) autographed postcard signed by KO TAEWOON",
+          prize2: "One (1) unreleased polaroid",
+          prize3: "One (1) autographed postcard signed by KO TAEWOON",
+          prize4: "No lucky draw",
+          drawRules: "Lucky Draw Rules",
+          d1: "The prize draw will take place at the venue 30 minutes before the end of each applicable session.",
+          d2: "Winners must be present in person and present their original admission tickets to claim their prizes.",
+          d3: "If a winner fails to respond after their name has been called three times or cannot present their original ticket, the prize will be forfeited and a new draw will be held.",
+          s6: "Other Important Notices",
+          n1: "On 15 January, dine-in service will be available to ticket holders only. Takeaway service will not be provided.",
+          n2: "To ensure a smooth event, please follow staff instructions and leave the venue in an orderly manner at the end of your session.",
+          n3: "The use of multiple or duplicate accounts for reservations is strictly prohibited. Any violations will result in the cancellation of all reservations and prize draw eligibility, and admission will be refused.",
+          n4: "Please follow @swoon_for_you on X (Twitter) for the latest announcements.",
+          n5: "In the event of any discrepancy, the English version shall prevail. The organiser reserves the right to make final interpretations and decisions regarding all event terms and arrangements.",
+          follow: "Latest updates and announcements: "
+        },
+        ko: {
+          pageTitle: "sWOON for You｜예약 및 럭키드로우 안내",
+          backTop: "맨 위로",
+          eyebrow: "행사 안내",
+          title: "예약 및 럭키드로우 안내",
+          intro: "원활한 행사 진행을 위해 예약 및 방문 전에 아래 안내 사항과 약관을 꼼꼼히 확인해 주시기 바랍니다.",
+          date: "2027년 1월 15 ~ 1월 16일",
+          authority: "내용에 차이가 있을 경우 영문 버전이 우선합니다. 주최 측은 행사 약관 및 운영 방식에 대한 최종 해석 및 결정 권한을 보유합니다.",
+          s1: "예약 접수 및 예약 결과 안내 일정",
+          open: "예약 시작",
+          deadline: "예약 마감",
+          results: "예약 결과 안내",
+          resultsValue: "2027년 1월 5일 18:00(KST)부터 순차적으로 DM 안내 예정",
+          method: "예약 방법",
+          method1: "Google Forms를 통해 신청해 주세요. (영어 및 한국어 양식 제공)",
+          method2: "예약 폼 링크는 예약 접수 시작 시간에 맞춰 X(Twitter) 및 Instagram(@swoon_for_you)에 공지됩니다.",
+          method3: "예약이 확정된 모든 분께 예약 특전을 드립니다. 특전은 1월 15일 당일에만 수령 가능하며, 1인당 1개로 제한됩니다.",
+          reminders: "유의 사항",
+          reminder1: "사전에 X / Instagram의 메시지 요청 수신 설정을 활성화하고, 신청서에 기재한 계정 ID가 정확한지 반드시 확인해 주세요.",
+          reminder2: "계정 설정 또는 잘못된 ID로 인해 DM을 보낼 수 없는 경우, 별도 안내 없이 예약 자격을 포기한 것으로 간주합니다.",
+          s2: "1월 15일 행사 회차 및 정원",
+          time: "회차",
+          advance: "사전 예약 인원",
+          walkin: "현장 방문(Walk-in) 인원",
+          cleaning: "참고: 13:45–14:00, 15:45–16:00, 17:45–18:00은 퇴장 및 현장 정리 시간입니다.",
+          s3: "사전 예약 안내",
+          a1: "최초 유효 신청서 제출 시간을 기준으로 선착순 마감됩니다. 개인 신청만 가능하며, 여러 명의 동시 신청은 받지 않습니다.",
+          a2: "소셜 미디어 계정 1개당 1개 회차만 예약할 수 있습니다. 중복 제출 시 최초 유효 신청서만 인정되며, 이후 제출된 중복 신청서는 무효 처리됩니다. 제출 전 입력 정보를 반드시 확인해 주세요.",
+          a3: "신청서 작성 시 희망 회차를 1순위부터 3순위까지 순서대로 선택해 주세요. 주최 측은 신청 접수 순서에 따라 자동으로 잔여 좌석을 배정합니다.",
+          a4: "참석이 확실한 회차만 선택해 주세요. 다른 회차 참석이 어려운 경우 ‘대기 신청 안 함’을 선택해 주세요.",
+          a5: "체크인 시 직원 확인을 위해 현장에서 X / Instagram 계정 프로필 페이지와 예약 확정 DM을 직접 열어 보여주셔야 합니다. 스크린샷은 인정되지 않습니다.",
+          a6: "예약 좌석은 시작 시각부터 10분간 유지됩니다. 해당 시간 내에 도착하지 않을 경우 예약이 자동 취소되며, 좌석은 현장 대기자에게 양도됩니다.",
+          a6example: " (예: 12:00 회차 예약 좌석은 12:10까지 유지됩니다.)",
+          a7: "예약 확정 후 참석이 어려워진 경우, 예약 취소를 위해 해당 회차 시작 최소 10분 전까지 X / Instagram DM으로 주최 측에 알려주시기 바랍니다.",
+          s4: "현장 방문(Walk-in) 및 대기",
+          w1: "각 회차 시작 5분 전부터 카페 외부에서 줄을 선 순서대로 해당 회차의 현장 입장권을 배부합니다.",
+          w2: "1인당 입장권 1장만 수령할 수 있습니다. 대리 줄서기 및 자리 맡기는 불가하며, 입장권 순서에 따라 착석해 주세요.",
+          w3: "해당 회차의 입장권 배부가 완료되면 추가 입장은 불가합니다.",
+          w4: "현장에는 별도의 대기자 등록표가 마련됩니다. 해당 회차 예약자가 시작 후 10분 이내에 도착하지 않을 경우, 직원이 등록 순서에 따라 대기자에게 연락하여 빈 좌석을 배정합니다.",
+          s5: "럭키드로우 안내",
+          drawTime: "회차",
+          prize: "경품",
+          prize1: "고태운 친필 사인 포스트카드 1명",
+          prize2: "미공개 폴라로이드 사진 1명",
+          prize3: "고태운 친필 사인 포스트카드 1명",
+          prize4: "럭키드로우 없음",
+          drawRules: "추첨 규칙",
+          d1: "해당 회차 종료 30분 전에 현장에서 추첨을 진행합니다.",
+          d2: "당첨자는 본인이 현장에 있어야 하며, 경품 수령을 위해 입장권 원본을 제시해야 합니다.",
+          d3: "당첨자 호명 후 세 차례까지 현장에 있지 않거나 입장권을 분실한 경우 당첨을 포기한 것으로 간주하며, 재추첨을 진행합니다.",
+          s6: "기타 유의 사항",
+          n1: "1월 15일 당일에는 입장권 소지자에 한해 매장 내 취식이 가능하며, 포장 서비스는 제공하지 않습니다.",
+          n2: "행사가 원활하게 진행될 수 있도록 각 회차 종료 후 직원의 안내에 따라 질서 있게 퇴장해 주시기 바랍니다.",
+          n3: "여러 개의 부계정 또는 중복 계정을 사용한 예약 신청은 엄격히 금지됩니다. 적발 시 모든 예약 및 럭키드로우 자격이 취소되며 입장이 거부됩니다.",
+          n4: "최신 공지는 X(Twitter) @swoon_for_you를 확인해 주세요.",
+          n5: "내용에 차이가 있을 경우 영문 버전이 우선합니다. 주최 측은 행사 약관 및 운영 방식에 대한 최종 해석 및 결정 권한을 보유합니다.",
+          follow: "최신 소식 및 공지: "
+        }
+      };
+
+      const langButtons = document.querySelectorAll("[data-lang]");
+      const i18nElements = document.querySelectorAll("[data-i18n]");
+      const backTopBtn = document.getElementById("backTop");
+
+      function setLanguage(lang) {
+        const dict = translations[lang];
+        if (!dict) return;
+
+        document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
+        document.title = dict.pageTitle;
+
+        i18nElements.forEach((el) => {
+          const key = el.dataset.i18n;
+          if (Object.hasOwn(dict, key)) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        langButtons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+
+        backTopBtn.setAttribute("aria-label", dict.backTop);
+        backTopBtn.setAttribute("title", dict.backTop);
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+      });
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          backTopBtn.classList.toggle("visible", window.scrollY > 420);
+        },
+        { passive: true }
+      );
+
+      backTopBtn.addEventListener("click", () => {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      });
+
+      setLanguage("zh");
+    })();
+  </script>
+</body>
+</html>
