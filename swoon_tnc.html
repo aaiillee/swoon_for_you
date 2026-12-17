@@ -228,10 +228,23 @@
       align-items: center;
       justify-content: flex-end;
       gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--accent-dark);
       margin: 10px 0 6px;
+    }
+
+    /* Show subtle scrollbar on mobile/iOS Safari inside .table-wrap */
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-wrap::-webkit-scrollbar-track {
+      background: var(--surface-tint);
+      border-radius: 0 0 11px 11px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 999px;
     }
 
     .table-container {
@@ -254,9 +267,9 @@
       top: 1px;
       right: 1px;
       bottom: 1px;
-      width: 28px;
+      width: 36px;
       border-radius: 0 11px 11px 0;
-      background: linear-gradient(to left, rgba(255, 253, 251, 0.95), rgba(255, 253, 251, 0));
+      background: linear-gradient(to left, rgba(79, 129, 171, 0.35), rgba(255, 253, 251, 0));
       pointer-events: none;
     }
 
@@ -442,7 +455,7 @@
       }
 
       .table-scroll-hint {
-        display: flex;
+        display: flex !important;
       }
 
       .table-container {
@@ -771,7 +784,7 @@
           reminders: "Important reminders",
           reminder1: "Please enable message requests from non-followers on X (Twitter) or Instagram in advance and ensure your account ID is entered correctly.",
           reminder2: "If the organiser cannot contact you via direct message due to your account settings or an incorrect ID, your reservation will be forfeited without further notice.",
-          s2: "15 January: Sessions, Bookings & Walk-ins",
+          s2: "Event Sessions & Quotas — 15 January",
           time: "Session",
           advance: "Advance reservation quota",
           walkin: "Walk-in quota",
@@ -940,6 +953,8 @@
       });
 
       setLanguage("zh");
+      window.addEventListener("load", updateTableScrollIndicators);
+      setTimeout(updateTableScrollIndicators, 150);
     })();
   </script>
 </body>
