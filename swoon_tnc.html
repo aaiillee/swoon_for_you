@@ -223,12 +223,54 @@
     }
 
     /* Tables & Timelines */
+    .table-scroll-hint {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin: 10px 0 6px;
+    }
+
+    .table-container {
+      position: relative;
+      margin: 14px 0;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--line);
       border-radius: 12px;
-      margin: 14px 0;
+    }
+
+    /* Fade indicator on right edge when table is horizontally scrollable */
+    .table-container.can-scroll-right::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      bottom: 1px;
+      width: 28px;
+      border-radius: 0 11px 11px 0;
+      background: linear-gradient(to left, rgba(255, 253, 251, 0.95), rgba(255, 253, 251, 0));
+      pointer-events: none;
+    }
+
+    .table-container.can-scroll-left::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      bottom: 1px;
+      width: 20px;
+      border-radius: 11px 0 0 11px;
+      background: linear-gradient(to right, rgba(255, 253, 251, 0.9), rgba(255, 253, 251, 0));
+      pointer-events: none;
+      z-index: 1;
     }
 
     table {
@@ -399,6 +441,14 @@
         padding: 12px 14px;
       }
 
+      .table-scroll-hint {
+        display: flex;
+      }
+
+      .table-container {
+        margin-top: 0;
+      }
+
       #backTop {
         right: 15px;
         bottom: 15px;
@@ -461,7 +511,7 @@
       <div class="timeline">
         <div class="timeline-row">
           <div class="timeline-label" data-i18n="open">開放預約</div>
-          <div class="timeline-value">2026.12.20 20:00 (KST)</div>
+          <div class="timeline-value">2026.12.28 20:00 (KST)</div>
         </div>
         <div class="timeline-row">
           <div class="timeline-label" data-i18n="deadline">截止預約</div>
@@ -491,40 +541,43 @@
     <section class="section" id="sessions">
       <div class="section-heading">
         <div class="number">02</div>
-        <h2 data-i18n="s2">1 月 15 日活動場次及名額</h2>
+        <h2 data-i18n="s2">1 月 15 日活動場次、預約及 Walk-in 名額</h2>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="time">時段</th>
-              <th data-i18n="advance">事前預約名額</th>
-              <th data-i18n="walkin">現場 Walk-in 名額</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>12:00–13:45</td>
-              <td>6</td>
-              <td>5</td>
-            </tr>
-            <tr>
-              <td>14:00–15:45</td>
-              <td>6</td>
-              <td>5</td>
-            </tr>
-            <tr>
-              <td>16:00–17:45</td>
-              <td>6</td>
-              <td>5</td>
-            </tr>
-            <tr>
-              <td>18:00–19:00</td>
-              <td>—</td>
-              <td>11</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="table-scroll-hint" data-i18n="scrollHint">↔ 左右滑動查看完整表格</div>
+      <div class="table-container">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="time">時段</th>
+                <th data-i18n="advance">事前預約名額</th>
+                <th data-i18n="walkin">現場 Walk-in 名額</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12:00–13:45</td>
+                <td>6</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>14:00–15:45</td>
+                <td>6</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>16:00–17:45</td>
+                <td>6</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>18:00–19:00</td>
+                <td>—</td>
+                <td>11</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <p class="small-note" data-i18n="cleaning">註：13:45–14:00、15:45–16:00、17:45–18:00 為清場整理時間。</p>
     </section>
@@ -537,12 +590,12 @@
       </div>
       <ul>
         <li data-i18n="a1">以首次有效提交時間先到先得制；僅限個人報名，恕不接受多人同時申請。</li>
-        <li data-i18n="a2">每個社群帳號僅限預約一場。若重複提交，將以首份有效表單為準，後續重複提交視同無效；送出前請務必確認資料無誤。</li>
+        <li data-i18n="a2">每個社群帳號<strong>僅限預約一場</strong>。若重複提交，將以首份有效表單為準，後續重複提交視同無效；送出前請務必確認資料無誤。</li>
         <li data-i18n="a3">填寫表單時請依序選擇希望預約時段（第一至第三順位），主辦方將依提交順序自動遞補分配。</li>
         <li data-i18n="a4">請僅填寫確定能出席的時段，若無其他可配合時段請選擇「不候補」。</li>
         <li data-i18n="a5">報到時須現場開啟 X / Instagram 帳號主頁及預約成功確認訊息供工作人員核對（恕不接受截圖）。</li>
         <li>
-          <span data-i18n="a6">預約座位將保留 10 分鐘。如逾時仍未到場，預約資格將自動取消，座位亦會釋出予現場候補粉絲。</span><span data-i18n="a6example">（例：12:00 場次的預約座位將保留至 12:10。）</span>
+          <span data-i18n="a6">預約座位將<strong>保留 10 分鐘</strong>。如逾時仍未到場，預約資格將自動取消，座位亦會釋出予現場候補粉絲。</span><span data-i18n="a6example">（例：12:00 場次的預約座位將保留至 12:10。）</span>
         </li>
         <li data-i18n="a7">若成功預約後無法出席，請最遲於活動開始前 10 分鐘透過 X / Instagram 私訊通知主辦方取消預約。</li>
       </ul>
@@ -555,8 +608,8 @@
         <h2 data-i18n="s4">現場 Walk-in 與候補</h2>
       </div>
       <ul>
-        <li data-i18n="w1">各場次開始前 5 分鐘將於咖啡廳外依排隊順序派發該場 Walk-in 入場券。</li>
-        <li data-i18n="w2">每人限領一張，不可代排或佔位，憑券依序入座。</li>
+        <li data-i18n="w1">各場次<strong>開始前 5 分鐘</strong>將於咖啡廳外依排隊順序派發該場 Walk-in 入場券。</li>
+        <li data-i18n="w2">每人<strong>限領一張</strong>，不可代排或佔位，憑券依序入座。</li>
         <li data-i18n="w3">該時段入場券派發完畢後，將不再開放入場。</li>
         <li data-i18n="w4">現場另設「候補登記表」。若該場次預約者逾時 10 分鐘未報到，工作人員將依登記順序聯絡候補粉絲遞補入座。</li>
       </ul>
@@ -568,33 +621,36 @@
         <div class="number">05</div>
         <h2 data-i18n="s5">抽獎活動相關事宜</h2>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="drawTime">時段</th>
-              <th data-i18n="prize">抽獎內容</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>12:00</td>
-              <td data-i18n="prize1">高泰澐親簽明信片（1 名）</td>
-            </tr>
-            <tr>
-              <td>14:00</td>
-              <td data-i18n="prize2">未公開拍立得（1 名）</td>
-            </tr>
-            <tr>
-              <td>16:00</td>
-              <td data-i18n="prize3">高泰澐親簽明信片（1 名）</td>
-            </tr>
-            <tr>
-              <td>18:00</td>
-              <td data-i18n="prize4">不設抽獎活動</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="table-scroll-hint" data-i18n="scrollHint">↔ 左右滑動查看完整表格</div>
+      <div class="table-container">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="drawTime">時段</th>
+                <th data-i18n="prize">抽獎內容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12:00</td>
+                <td data-i18n="prize1">高泰澐親簽明信片（1 名）</td>
+              </tr>
+              <tr>
+                <td>14:00</td>
+                <td data-i18n="prize2">未公開拍立得（1 名）</td>
+              </tr>
+              <tr>
+                <td>16:00</td>
+                <td data-i18n="prize3">高泰澐親簽明信片（1 名）</td>
+              </tr>
+              <tr>
+                <td>18:00</td>
+                <td data-i18n="prize4">不設抽獎活動</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <h3 data-i18n="drawRules">抽獎規則</h3>
@@ -615,7 +671,7 @@
         <li data-i18n="n1">1 月 15 日當天僅限憑券入座內用，不提供外帶服務。</li>
         <li data-i18n="n2">為確保活動流程順暢，請於場次結束後配合工作人員指示有序離場。</li>
         <li data-i18n="n3">嚴禁使用多個分身帳號重複申請預約。一經發現將取消所有預約與抽獎資格並謝絕入場。</li>
-        <li data-i18n="n4">最新公告請密切留意 X (Twitter) @swoon_for_you。</a></li>
+        <li data-i18n="n4">最新公告請密切留意 X (Twitter) @swoon_for_you。</li>
         <li data-i18n="n5">所有條款內容以英文版本為準，主辦方保留對活動條款及安排的最終解釋及決定權。</li>
       </ul>
     </section>
@@ -638,6 +694,7 @@
         zh: {
           pageTitle: "sWOON for You｜預約及抽獎須知",
           backTop: "返回頁首",
+          scrollHint: "↔ 左右滑動查看完整表格",
           eyebrow: "EVENT INFORMATION",
           title: "預約及抽獎活動須知",
           intro: "為確保活動順利進行，請參加者於預約及到場前仔細閱讀以下安排及條款。",
@@ -655,7 +712,7 @@
           reminders: "注意事項",
           reminder1: "請務必提前開啟 X / Instagram 之陌生訊息接收功能，並確保填寫的帳號 ID 完全正確。",
           reminder2: "若因帳號設定或 ID 錯誤導致無法私訊，將視同自動放棄資格，不作另行通知。",
-          s2: "1 月 15 日活動場次及名額",
+          s2: "1 月 15 日活動場次、預約及 Walk-in 名額",
           time: "時段",
           advance: "事前預約名額",
           walkin: "現場 Walk-in 名額",
@@ -696,6 +753,7 @@
         en: {
           pageTitle: "sWOON for You | Reservation & Lucky Draw",
           backTop: "Back to top",
+          scrollHint: "↔ Swipe left/right to view full table",
           eyebrow: "EVENT INFORMATION",
           title: "Reservation & Lucky Draw Guidelines",
           intro: "To ensure a smooth event, please read the following arrangements and terms carefully before making a reservation and attending.",
@@ -713,7 +771,7 @@
           reminders: "Important reminders",
           reminder1: "Please enable message requests from non-followers on X (Twitter) or Instagram in advance and ensure your account ID is entered correctly.",
           reminder2: "If the organiser cannot contact you via direct message due to your account settings or an incorrect ID, your reservation will be forfeited without further notice.",
-          s2: "Event Sessions & Quotas — 15 January",
+          s2: "15 January: Sessions, Bookings & Walk-ins",
           time: "Session",
           advance: "Advance reservation quota",
           walkin: "Walk-in quota",
@@ -754,6 +812,7 @@
         ko: {
           pageTitle: "sWOON for You｜예약 및 럭키드로우 안내",
           backTop: "맨 위로",
+          scrollHint: "↔ 좌우로 스와이프하여 전체 표 보기",
           eyebrow: "행사 안내",
           title: "예약 및 럭키드로우 안내",
           intro: "원활한 행사 진행을 위해 예약 및 방문 전에 아래 안내 사항과 약관을 꼼꼼히 확인해 주시기 바랍니다.",
@@ -814,6 +873,18 @@
       const langButtons = document.querySelectorAll("[data-lang]");
       const i18nElements = document.querySelectorAll("[data-i18n]");
       const backTopBtn = document.getElementById("backTop");
+      const tableContainers = document.querySelectorAll(".table-container");
+
+      function updateTableScrollIndicators() {
+        tableContainers.forEach((container) => {
+          const wrap = container.querySelector(".table-wrap");
+          if (!wrap) return;
+
+          const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+          container.classList.toggle("can-scroll-left", wrap.scrollLeft > 2);
+          container.classList.toggle("can-scroll-right", maxScroll - wrap.scrollLeft > 2);
+        });
+      }
 
       function setLanguage(lang) {
         const dict = translations[lang];
@@ -835,11 +906,22 @@
 
         backTopBtn.setAttribute("aria-label", dict.backTop);
         backTopBtn.setAttribute("title", dict.backTop);
+
+        updateTableScrollIndicators();
       }
 
       langButtons.forEach((btn) => {
         btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
       });
+
+      tableContainers.forEach((container) => {
+        const wrap = container.querySelector(".table-wrap");
+        if (wrap) {
+          wrap.addEventListener("scroll", updateTableScrollIndicators, { passive: true });
+        }
+      });
+
+      window.addEventListener("resize", updateTableScrollIndicators, { passive: true });
 
       window.addEventListener(
         "scroll",
